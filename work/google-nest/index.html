@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Nest — Case study · Tanvi Joshi</title>
+<meta name="description" content="A conceptual redesign of the Google Nest thermostat and app, turning energy data into something people can act on. Tanvi Joshi designed how the wall device and the app work as one system.">
+<meta property="og:title" content="Google Nest — a case study by Tanvi Joshi">
+<meta property="og:description" content="A thermostat and app that turn energy data into something you can act on.">
+<meta property="og:type" content="article">
+<link rel="icon" type="image/png" href="../../assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&family=Caveat:wght@500&family=Tiro+Devanagari+Hindi&family=Noto+Naskh+Arabic:wght@500&display=swap">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/case.css">
+<style>
+/* Nest only */
+body.case{--tint:#E9F6EF; --tint-2:#DDF1E6; --tint-line:#0FA379; --tint-ink:#0B6B50}
+.hero-img{display:block;width:100%;height:auto;border-radius:32px;background:var(--tint)}
+
+/* the whiteboard of paper wireflows */
+.wb .flows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:start}
+.flow{margin:0}
+.flow:nth-child(1){transform:rotate(-1.5deg)}
+.flow:nth-child(2){transform:rotate(1.2deg) translateY(18px)}
+.flow img{display:block;width:100%;height:auto;padding:10px;background:#fff;box-shadow:0 14px 28px -18px rgba(0,0,0,.35)}
+.flow figcaption{margin-top:14px;font:500 25px/1.15 Caveat,cursive;color:#2B2B2B}
+.wb .after{margin-top:56px}
+
+.limits > div{padding:24px;border-radius:20px;border:1px solid #E3E3E8}
+.limits p{margin:0;font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--grey)}
+.limits p + p{margin-top:6px;font-size:19px;font-weight:600;letter-spacing:-0.01em;color:var(--ink)}
+.limits p + p + p{font-size:16px;font-weight:400;color:var(--ink2)}
+
+/* the two surfaces */
+.surface{margin:0;padding:32px 28px 28px;border-radius:28px;background:#F5F4F7;display:flex;flex-direction:column}
+.surface.light{background:#FEFEFE;border:1px solid #ECECF0}
+.surface .cap{margin:0;letter-spacing:.08em}
+.surface > p + p{margin:8px 0 0;font-size:17px;color:var(--ink2)}
+.surface .vbox{flex:1;display:flex;align-items:center;justify-content:center;margin-top:20px}
+.surface video{display:block;width:100%;height:auto}
+
+/* the live thermostat dial */
+.nd{position:relative;width:330px;max-width:100%;aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle at 32% 26%,#6E6E72 0%,#4A4A4E 48%,#3A3A3D 100%);box-shadow:inset 0 0 0 7px #2C2C2F,inset 0 0 0 9px #5E5E62,0 30px 50px -26px rgba(0,0,0,.45);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.nd-in{display:flex;align-items:center;gap:14px}
+.nd-now{margin:0;font-size:84px;font-weight:400;line-height:1;letter-spacing:-0.04em}
+.nd-deg{font-size:30px;vertical-align:top;position:relative;top:2px}
+.nd-tgt{margin:0;font-size:22px;letter-spacing:-0.01em}
+.nd-sub{margin:2px 0 0;font-size:11px;color:#E5E5EA}
+.nd-mode{margin:6px 0 0;display:flex;align-items:center;gap:6px;font-size:19px;transition:color .35s ease}
+.nd-track{position:relative;width:62%;height:2px;margin-top:26px;background:rgba(255,255,255,.75)}
+.nd-fill{position:absolute;top:-1.5px;height:5px;border-radius:3px;transition:left .35s ease,width .35s ease,background .35s ease}
+.nd-dot{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;transition:left .35s ease}
+.nd-mark{position:absolute;top:50%;width:6px;height:20px;margin:-10px 0 0 -3px;border-radius:2px;transition:left .35s ease,background .35s ease}
+.nd-lab{position:absolute;top:14px;transform:translateX(-50%);font-size:11px;color:#E5E5EA;transition:left .35s ease}
+.dial-copy.swap,.dv.swap{animation:csFade .45s ease both}
+
+/* before and after, from testing */
+.ba img{display:block;width:100%;max-width:200px;height:auto;margin:0 auto;border-radius:14px}
+
+@media (max-width:720px){
+  .wb .flows{grid-template-columns:minmax(0,1fr);gap:28px}
+  .flow:nth-child(2){transform:rotate(1.2deg)}
+  .flow figcaption{font-size:22px}
+  .surface{padding:24px 20px 20px}
+  .nd{width:272px}.nd-now{font-size:66px}.nd-tgt{font-size:19px}.nd-mode{font-size:17px}
+  .change{padding:22px 18px}
+}
+</style>
+</head>
+<body class="case">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="../../"><img src="../../assets/img/tj-logo.png" alt="">Tanvi Joshi</a>
+      <div class="links">
+        <a href="../../#work" aria-current="page">Work</a>
+        <a href="../../about/">About</a>
+        <a href="https://drive.google.com/file/d/11XNG0nGZ9f-9pLMSup1CHcdIypfCL9jw/view?usp=sharing" target="_blank" rel="noopener">Résumé</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section id="top" class="cw hero">
+  <p class="num"><b data-n="3" lang="hi">०३</b>Case study · Product and systems design</p>
+  <h1 class="h1">Google Nest<span class="dot-w">.</span></h1>
+  <p class="lede">A thermostat and app that turn energy data into something you can <span class="serif">act</span> on.</p>
+  <ul class="awards" aria-label="Project tags">
+    <li class="win">Energy and sustainability</li>
+    <li>Thermostat + iOS app</li>
+    <li>Conceptual redesign</li>
+  </ul>
+</section>
+
+<div class="cw">
+  <img class="hero-img" src="../../assets/img/google-nest.jpg" width="1440" height="810" alt="The redesigned Nest thermostat beside two app screens: the home screen with Eco-man, the target temperature and range, and the weekly schedule, surrounded by mode cards for eco, comfort and sleep">
+
+  <dl class="facts c4">
+    <div><dt>My role</dt><dd>UX and systems designer</dd></div>
+    <div><dt>Team</dt><dd>6 designers</dd></div>
+    <div><dt>Context</dt><dd>SCAD, UXDG 705 · Fall 2024</dd></div>
+    <div><dt>Output</dt><dd>Thermostat and app prototypes, design system</dd></div>
+  </dl>
+</div>
+
+<!-- ============ BODY: On this page + main ============ -->
+<div class="cw body">
+  <aside class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <nav></nav>
+    <a class="top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </aside>
+
+  <div style="min-width:0">
+
+  <!-- ============ OVERVIEW ============ -->
+  <section id="overview" class="sec" data-toc="Overview" aria-labelledby="h-overview">
+    <h2 id="h-overview" class="h2">The short version.</h2>
+    <div class="c3" style="margin-top:40px">
+      <div><p class="label">The problem</p><p class="muted" style="margin:0">Nest already had the energy data. People just couldn’t connect their temperature settings and routines to what they used, or what it cost them.</p></div>
+      <div><p class="label">What we made</p><p class="muted" style="margin:0">One system on two surfaces. The thermostat handles quick changes in the room; the app handles schedules, modes and analytics that suggest what to change next.</p></div>
+      <div><p class="label">What happened</p><p class="muted" style="margin:0">Five usability participants reshaped how temperature and modes are shown. Both surfaces now share one set of modes, colours and schedules.</p></div>
+    </div>
+
+    <div class="stats c4">
+      <div><p class="stat">80+</p><p>Low-fi iterations: 50+ on the device, 30+ in the app</p></div>
+      <div><p class="stat">5</p><p>Usability participants in our test round</p></div>
+      <div><p class="stat">4</p><p>Testing insights, each carried into the final design</p></div>
+      <div><p class="stat">2</p><p>Surfaces, one system: the thermostat and the app</p></div>
+    </div>
+    <p class="small" style="margin:14px 0 0">A 10-week team project in SCAD’s UX Design MFA.</p>
+
+    <blockquote class="panel tinted" style="margin:24px 0 0">
+      <p class="cap">GUIDING QUESTION</p>
+      <p class="statement">How can households understand and adjust their energy use, without making everyday temperature control more complicated?</p>
+    </blockquote>
+  </section>
+
+  <!-- ============ 01 MY ROLE ============ -->
+  <section id="role" class="sec" data-toc="My role" aria-labelledby="h-role">
+    <p class="kicker"><span>01</span>My role</p>
+    <h2 id="h-role" class="h2">I designed one experience across two very different screens.</h2>
+    <p class="lead-p" style="max-width:720px">We were six designers in SCAD’s MFA program. A small round display calls for quick decisions; a phone can hold planning and detail. My job was making those two feel like one product.</p>
+    <ol class="roles c3">
+      <li class="card"><span class="n">01</span><span class="t">Interaction design on both surfaces</span><span class="d">Designed how people move through the three-button thermostat and the companion app, from paper wireflows to hi-fi.</span></li>
+      <li class="card"><span class="n">02</span><span class="t">Deciding what lives where</span><span class="d">Helped split the work between the two: in-the-moment actions on the wall, planning, customisation and insights in the app.</span></li>
+      <li class="card"><span class="n">03</span><span class="t">Keeping the system consistent</span><span class="d">Kept workflows, controls and system states matched, so a mode, a schedule or a range reads the same on either screen.</span></li>
+    </ol>
+  </section>
+
+  <!-- ============ 02 THE BRIEF ============ -->
+  <section id="brief" class="sec" data-toc="The brief" aria-labelledby="h-brief">
+    <p class="kicker"><span>02</span>The brief</p>
+    <h2 id="h-brief" class="h2">Google steps back. Make the case for a new Nest.</h2>
+    <p class="lead-p" style="max-width:760px">The brief imagined Google stepping away from the Nest thermostat. Our job was to bring it back as a standalone product built around saving energy, saving money and the routines of modern homes, for households trying to cut both their bills and their footprint.</p>
+
+    <div class="c3 limits" style="margin-top:40px">
+      <div><p>CONSTRAINT</p><p>A small, round screen</p><p>Every state had to fit a circle you read from across a room.</p></div>
+      <div><p>CONSTRAINT</p><p>Exterior controls only</p><p>Up, down and Enter. No touchscreen to lean on.</p></div>
+      <div><p>CONSTRAINT</p><p>Black background only</p><p>Colour had to work hard on a dark display.</p></div>
+    </div>
+
+    <div class="wb">
+      <div class="flows">
+        <figure class="flow">
+          <img src="../../assets/img/nest/wireflow-1.jpg" width="1600" height="956" loading="lazy" alt="Pencil wireflow: the thermostat from off, to the first screen, home, the global menu and a weekly schedule, with Tap, up and down buttons under each state">
+          <figcaption>Every state, from “off” to a saved schedule.</figcaption>
+        </figure>
+        <figure class="flow">
+          <img src="../../assets/img/nest/wireflow-2.jpg" width="1566" height="1217" loading="lazy" alt="Pencil wireflow on paper: Off, Home, Menu, then Schedule date, Schedule time, Schedule temp and Back to home, each linked by Tap and arrow buttons">
+          <figcaption>Mapping every press, before a single pixel.</figcaption>
+        </figure>
+      </div>
+      <p class="after">Three buttons. Every path had to work.</p>
+    </div>
+
+    <div style="margin-top:56px">
+      <p class="label" style="color:var(--ink);margin-bottom:20px">How we found the look of “green and affordable”</p>
+      <ol class="funnel c4">
+        <li><b>350+</b><span>images collected</span></li>
+        <li><b>70</b><span>consolidated</span></li>
+        <li><b>20</b><span>top images, turned into design directives</span></li>
+        <li><b>80+</b><span>low-fi iterations across both surfaces</span></li>
+      </ol>
+    </div>
+
+    <div class="panel tinted" style="margin-top:56px">
+      <p class="cap">THE INSIGHT</p>
+      <p class="insight">People don’t need more energy data. They need to know what to change.</p>
+      <p class="muted" style="margin:16px 0 0;max-width:720px;font-size:17px">Three needs followed: make the system’s status <b style="font-weight:600;color:var(--ink)">clear at a glance</b>, give schedules and modes room for <b style="font-weight:600;color:var(--ink)">different routines</b>, and turn usage data into <b style="font-weight:600;color:var(--ink)">guidance</b>, not a report.</p>
+    </div>
+    <p class="small" style="margin:28px 0 0">The full process, from framework to delivery, is in the <a class="inline-link" href="https://drive.google.com/file/d/1U2KCnNjkWzkXeczfoXixD8y1ZRz3YLFh/view?usp=sharing" target="_blank" rel="noopener">project magazine</a>.</p>
+  </section>
+
+  <!-- ============ 03 THE PRODUCT ============ -->
+  <section id="product" class="sec" data-toc="The product" aria-labelledby="h-product">
+    <p class="kicker"><span>03</span>The product</p>
+    <h2 id="h-product" class="h2">Act on the wall. Plan in the app.</h2>
+    <p class="lead-p" style="max-width:720px">Both surfaces share the same modes, colours and schedule. Each only does the part it’s best at.</p>
+
+    <div class="c2" style="margin-top:48px">
+      <figure class="surface">
+        <p class="cap">THERMOSTAT · ACT NOW</p>
+        <p>A glance shows the mode, the target and its range. Three buttons cover what you’d change standing in the room.</p>
+        <div class="vbox"><video class="loop" src="../../assets/video/nest/thermostat.mp4" poster="../../assets/video/nest/thermostat-poster.jpg" width="704" height="738" muted loop playsinline preload="metadata" style="max-width:380px" aria-label="Prototype recording: walking up to the thermostat, opening the menu, picking Tuesday, changing a 5 pm block to comfort and saving"></video></div>
+      </figure>
+      <figure class="surface light">
+        <p class="cap">APP · PLAN AND UNDERSTAND</p>
+        <p>Weekly schedules per room, preset and custom modes, analytics, and notifications that suggest a next step.</p>
+        <div class="vbox"><video class="loop" src="../../assets/video/nest/app.mp4" poster="../../assets/video/nest/app-poster.jpg" width="520" height="1046" muted loop playsinline preload="metadata" style="max-width:250px" aria-label="Prototype recording: editing a schedule block, switching modes, adding a section, creating a custom mode, then analytics and notifications"></video></div>
+      </figure>
+    </div>
+
+    <!-- Live thermostat -->
+    <div class="app g mid" style="margin-top:20px">
+      <div class="s6" style="display:flex;justify-content:center">
+        <div class="nd" id="dial" role="img">
+          <div class="nd-in">
+            <p class="nd-now">78<span class="nd-deg">°</span></p>
+            <div>
+              <p class="nd-tgt">Target: <span data-d="target"></span></p>
+              <p class="nd-sub">cooling · 20 min</p>
+              <p class="nd-mode" data-d="mode"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d=""></path></svg><span></span></p>
+            </div>
+          </div>
+          <div class="nd-track">
+            <span class="nd-fill"></span>
+            <span class="nd-dot lo"></span><span class="nd-dot hi"></span>
+            <span class="nd-mark"></span>
+            <span class="nd-lab lo"></span><span class="nd-lab hi"></span>
+          </div>
+        </div>
+      </div>
+      <div class="s6 pad" style="padding-left:8px">
+        <p class="cap" style="color:var(--wine);letter-spacing:.08em;margin:0">TRY IT</p>
+        <h3 class="h3" style="margin-top:8px">Pick a mode. The whole display follows.</h3>
+        <div class="pills" role="group" aria-label="Thermostat modes" style="margin-top:22px">
+          <button class="pilltab" type="button" data-mode="eco" aria-pressed="true">Eco</button>
+          <button class="pilltab" type="button" data-mode="comfort" aria-pressed="false">Comfort</button>
+          <button class="pilltab" type="button" data-mode="sleep" aria-pressed="false">Sleep</button>
+        </div>
+        <div class="dial-copy" aria-live="polite" style="margin-top:24px">
+          <p class="small" style="margin:0" data-d="range"></p>
+          <p class="muted" style="margin:8px 0 0" data-d="body"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- App explorer -->
+    <div class="app g mid" data-app style="margin-top:96px">
+      <div class="s5" style="display:flex;justify-content:center">
+        <div class="dv" style="width:252px;max-width:70%"><img src="../../assets/img/nest/app-home.png" width="393" height="852" alt="App home in eco mode: Eco-man with a watering can, 78 now, Target 75, cooling for 20 minutes, a range from 63 to 79, and mode and schedule cards"></div>
+      </div>
+      <div class="s7 pad" style="padding-left:16px">
+        <div class="tabs hint" role="group" aria-label="App screens">
+          <button class="tab" type="button" data-tab="home" aria-pressed="true"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/></svg>Home</button>
+          <button class="tab" type="button" data-tab="schedule" aria-pressed="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Schedule</button>
+          <button class="tab" type="button" data-tab="modes" aria-pressed="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14z"/><path d="M5 19 13 11"/></svg>Modes</button>
+          <button class="tab" type="button" data-tab="analytics" aria-pressed="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="m7 15 4-5 3 3 5-6"/></svg>Analytics</button>
+          <button class="tab" type="button" data-tab="alerts" aria-pressed="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>Alerts</button>
+        </div>
+        <p class="tab-hint"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>Tap an icon to see each screen</p>
+        <div class="tab-copy" aria-live="polite">
+          <h3 class="h3">Status at a glance.</h3>
+          <p class="body-copy muted" style="margin:14px 0 0">The current temperature, the target and the mode’s range sit together, with how long it will take to get there. Mode and schedule cards lead to the details, and Eco-man changes outfit with the mode.</p>
+          <div class="why"><p>From testing</p><p>The range only made sense once it had a target on it.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 KEY DECISIONS ============ -->
+  <section id="decisions" class="sec" data-toc="Key decisions" aria-labelledby="h-decisions">
+    <p class="kicker"><span>04</span>Key decisions</p>
+    <h2 id="h-decisions" class="h2">Four calls that shaped the system.</h2>
+    <div style="margin-top:40px">
+      <article class="g decision">
+        <div class="s4"><p>Decision 1</p><h3 class="h3">The wall only gets what you need right now.</h3></div>
+        <div class="s8">
+          <p><b>The tension:</b> people want full control, but a small round screen with three buttons turns every extra option into another press.</p>
+          <div class="choice"><div><p>CONSIDERED</p><p>Every feature on both the thermostat and the app</p></div><div class="chosen"><p>CHOSEN</p><p>Quick actions on the wall; planning and insight in the app</p></div></div>
+          <p><b>Why:</b> the thermostat keeps temperature, mode and today’s schedule. Custom modes, analytics and long-range planning moved to the phone, where there’s room to think.</p>
+          <p class="source">From the brief: limited screen size, exterior controls only.</p>
+        </div>
+      </article>
+      <article class="g decision">
+        <div class="s4"><p>Decision 2</p><h3 class="h3">Show a target inside a range, not just a number.</h3></div>
+        <div class="s8">
+          <p><b>The tension:</b> each mode works within a temperature range, but a range alone didn’t tell people where the room was heading.</p>
+          <div class="choice"><div><p>CONSIDERED</p><p>The current temperature with a plain range</p></div><div class="chosen"><p>CHOSEN</p><p>Current, target and range on one slider, plus time to reach it</p></div></div>
+          <p><b>Why:</b> a marker for the target, inside the mode’s range, answers the two questions people actually have: what is it doing, and how long will it take.</p>
+          <p class="source">From testing: “Clarification of the temperature range concept”, one of four insights.</p>
+        </div>
+      </article>
+      <article class="g decision">
+        <div class="s4"><p>Decision 3</p><h3 class="h3">Give every mode its own colour.</h3></div>
+        <div class="s8">
+          <p><b>The tension:</b> in mid-fi, eco, sleep and comfort looked the same, so people had to read a label to know what the house was doing.</p>
+          <div class="choice"><div><p>CONSIDERED</p><p>Icons alone, in one neutral colour</p></div><div class="chosen"><p>CHOSEN</p><p>A colour per mode, carried from the thermostat to the app’s background</p></div></div>
+          <p><b>Why:</b> green for eco, yellow for comfort, lavender for sleep. The colour shows up on the dial, in the schedule and across the app, and custom modes pick from a palette checked for accessibility.</p>
+          <p class="source">From testing: “Need for clear navigation and visual cues.”</p>
+        </div>
+      </article>
+      <article class="g decision">
+        <div class="s4"><p>Decision 4</p><h3 class="h3">One mode you can’t override.</h3></div>
+        <div class="s8">
+          <p><b>The tension:</b> people want control, but a small manual nudge is usually exactly what undoes the saving.</p>
+          <div class="choice"><div><p>CONSIDERED</p><p>Eco as a fixed setting people adjust by hand</p></div><div class="chosen"><p>CHOSEN</p><p>Adaptive Eco, locked, and one tap to switch everything to it</p></div></div>
+          <p><b>Why:</b> Adaptive Eco follows the outdoor temperature and holds the most efficient range. Every other mode stays editable, so the house keeps its comfort and Eco keeps its promise.</p>
+          <p class="source">In the app: “Save Energy Now” switches every room to Eco from the analytics screen.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 05 TESTING ============ -->
+  <section id="testing" class="sec" data-toc="Testing" aria-labelledby="h-testing">
+    <p class="kicker"><span>05</span>Testing</p>
+    <h2 id="h-testing" class="h2">Five people showed us where clarity mattered most.</h2>
+    <p class="lead-p" style="max-width:720px">We tested the mid-fi thermostat and app with five participants. Four insights came out of it, and we carried each one into the hi-fi design.</p>
+    <ul class="funnel c4" style="margin-top:40px">
+      <li style="border-color:var(--tint-line)"><span style="margin:0;font-size:17px;font-weight:600;line-height:1.3;color:var(--ink)">Navigation needed clearer visual cues</span></li>
+      <li style="border-color:var(--tint-line)"><span style="margin:0;font-size:17px;font-weight:600;line-height:1.3;color:var(--ink)">The temperature range was confusing</span></li>
+      <li style="border-color:var(--tint-line)"><span style="margin:0;font-size:17px;font-weight:600;line-height:1.3;color:var(--ink)">Notifications landed well</span></li>
+      <li style="border-color:var(--tint-line)"><span style="margin:0;font-size:17px;font-weight:600;line-height:1.3;color:var(--ink)">People wanted to customise</span></li>
+    </ul>
+
+    <div style="margin-top:64px">
+      <h3 class="h3">From mid-fi to final</h3>
+      <div class="g" style="margin-top:24px">
+        <div class="s6 change">
+          <div><p class="tag">THERMOSTAT · HOME</p><p><b>We saw:</b> the dial showed only the current temperature, so it wasn’t clear what it was working toward.</p></div>
+          <div class="ba">
+            <figure><span class="pill">Before</span><img src="../../assets/img/nest/ba-thermo-home-before.png" width="506" height="504" loading="lazy" alt="Mid-fi thermostat: light grey dial reading cooling, 73"></figure>
+            <span class="arrow" aria-hidden="true">→</span>
+            <figure><span class="pill after">After</span><img src="../../assets/img/nest/ba-thermo-home-after.png" width="506" height="504" loading="lazy" alt="Final thermostat: dark dial with 75, Target 72, eco in green and a range slider from 70 to 74"></figure>
+          </div>
+          <p><b>We changed:</b> added the target, the mode in its colour, and a range slider with a marker.</p>
+        </div>
+        <div class="s6 change">
+          <div><p class="tag">THERMOSTAT · SCHEDULE</p><p><b>We saw:</b> days, times, modes and actions all competed for the same small circle.</p></div>
+          <div class="ba">
+            <figure><span class="pill">Before</span><img src="../../assets/img/nest/ba-thermo-sched-before.png" width="519" height="471" loading="lazy" alt="Mid-fi schedule: a day list and a list of time blocks side by side, with Add and Delete"></figure>
+            <span class="arrow" aria-hidden="true">→</span>
+            <figure><span class="pill after">After</span><img src="../../assets/img/nest/ba-thermo-sched-after.png" width="481" height="471" loading="lazy" alt="Final schedule: the chosen day on the left, time blocks with mode icons on the right, the selected block highlighted"></figure>
+          </div>
+          <p><b>We changed:</b> the chosen day steps aside, and each time block carries its mode’s icon.</p>
+        </div>
+        <div class="s6 change">
+          <div><p class="tag">APP · HOME</p><p><b>We saw:</b> the range read as two random numbers, with nothing showing the goal.</p></div>
+          <div class="ba">
+            <figure><span class="pill">Before</span><img src="../../assets/img/nest/ba-app-home-before.png" width="340" height="628" loading="lazy" alt="Mid-fi app home: 76 cooling, with a plain range from 74 to 76"></figure>
+            <span class="arrow" aria-hidden="true">→</span>
+            <figure><span class="pill after">After</span><img src="../../assets/img/nest/ba-app-home-after.png" width="340" height="628" loading="lazy" alt="Final app home: 78 now, Target 75, cooling for 20 minutes, a range slider with a green target marker"></figure>
+          </div>
+          <p><b>We changed:</b> a target in the mode’s colour, a marker on the range, and the time to reach it.</p>
+        </div>
+        <div class="s6 change">
+          <div><p class="tag">APP · MODES</p><p><b>We saw:</b> every mode looked the same, and there was no way to make your own.</p></div>
+          <div class="ba">
+            <figure><span class="pill">Before</span><img src="../../assets/img/nest/ba-app-modes-before.png" width="340" height="623" loading="lazy" alt="Mid-fi mode settings: three grey cards for sleep, normal and eco"></figure>
+            <span class="arrow" aria-hidden="true">→</span>
+            <figure><span class="pill after">After</span><img src="../../assets/img/nest/ba-app-modes-after.png" width="340" height="623" loading="lazy" alt="Final mode settings: eco, comfort, sleep and away with coloured icons, plus a Custom Modes section with party"></figure>
+          </div>
+          <p><b>We changed:</b> a colour and icon for each preset, and a Custom Modes section.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 OUTCOME ============ -->
+  <section id="outcome" class="sec" data-toc="Outcome" aria-labelledby="h-outcome">
+    <p class="kicker"><span>06</span>Outcome</p>
+    <h2 id="h-outcome" class="h2">One system that reads the same on the wall and in your hand.</h2>
+    <div class="g" style="margin-top:40px;align-items:start">
+      <div class="s7">
+        <p class="muted" style="margin:0">We delivered clickable prototypes of the thermostat and the app, a shared design system, an executive summary, a poster and a project magazine.</p>
+        <div class="c2 tiles" style="margin-top:28px;gap:14px">
+          <div><p style="font-size:13px;letter-spacing:.06em;color:var(--grey)">THERMOSTAT</p><p style="color:var(--ink);font-size:17px;line-height:1.4">Mode, schedule and settings, with brightness and a colour-vision setting built in.</p></div>
+          <div><p style="font-size:13px;letter-spacing:.06em;color:var(--grey)">APP</p><p style="color:var(--ink);font-size:17px;line-height:1.4">Home, schedule, modes, analytics and notifications, all following the active mode’s colour.</p></div>
+        </div>
+      </div>
+      <div class="s5 rows">
+        <p class="label" style="margin:0 0 4px">What I’d do next</p>
+        <div class="r"><p>Live with it for a month</p><p>Put a working prototype in a few homes, so real routines, not test tasks, shape the schedule.</p></div>
+        <div class="r"><p>Measure what changed</p><p>Track whether suggestions and nudges lead people to change a setting, and what that saves.</p></div>
+        <div class="r"><p>Test colour with people who rely on it</p><p>Modes lean on colour, so test the colour-vision setting with the people it’s for.</p></div>
+        <div class="links-row">
+          <a class="link" href="https://drive.google.com/file/d/1PI-QDWtCoFQHGisgZ-swNJBBWXbKREq4/view?usp=sharing" target="_blank" rel="noopener">Watch the prototype <span aria-hidden="true">›</span></a>
+          <a class="link" href="https://drive.google.com/file/d/1bS2GKSWsRUxPTiELKQZtAaIJDGNuUikl/view?usp=sharing" target="_blank" rel="noopener">Executive summary <span aria-hidden="true">›</span></a>
+          <a class="link" href="https://drive.google.com/file/d/1U2KCnNjkWzkXeczfoXixD8y1ZRz3YLFh/view?usp=sharing" target="_blank" rel="noopener">Project magazine <span aria-hidden="true">›</span></a>
+          <a class="link" href="https://drive.google.com/file/d/1fj8wqwnh1PRPuu3fvilJ9snb2dUIFFM2/view?usp=sharing" target="_blank" rel="noopener">Design system <span aria-hidden="true">›</span></a>
+        </div>
+      </div>
+    </div>
+
+    <p class="big-quote">“The hardest part wasn’t designing the screens. It was deciding what each one should leave out.”</p>
+
+    <div class="g" style="margin-top:40px">
+      <div class="s6 rows">
+        <p class="label" style="margin:0 0 4px">What I learned</p>
+        <div class="r"><p>Design the system, then the screens</p><p>Deciding what each surface owns came first. The screens got simpler once that was settled.</p></div>
+        <div class="r"><p>Constraints sharpen choices</p><p>Three buttons and a dark round screen forced us to rank every action.</p></div>
+        <div class="r"><p>Data needs a next step</p><p>A chart people can’t act on is decoration. Every insight should end in something to do.</p></div>
+      </div>
+      <div class="s6">
+        <p class="label">Team Green &amp; Affordable</p>
+        <ul class="team">
+          <li><span style="font-weight:600">Tanvi Joshi</span><span>MFA UX Design</span></li>
+          <li><span>Alex Bivins</span><span>MFA UX Design</span></li>
+          <li><span>Hazel Do</span><span>MFA UX Design</span></li>
+          <li><span>Jolin Wu</span><span>MFA UX Design</span></li>
+          <li><span>Lane Lieberman</span><span>MFA UX Design</span></li>
+          <li><span>Shutong Yang</span><span>MFA Interactive Design</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  </div>
+</div>
+
+<!-- ============ NEXT ============ -->
+<section class="cw" style="padding-top:136px">
+  <a class="next" href="../hhs-kentucky-lobby/">
+    <span><span class="label" style="display:block;margin:0"><span lang="hi">०१</span>Next case study</span><span class="h2">HHS Kentucky Lobby<span class="dot-w">.</span></span><span class="sub">SCADpro × Deloitte · a public-service lobby redesigned as one service</span></span>
+    <span class="go" aria-hidden="true">›</span>
+  </a>
+</section>
+
+</main>
+
+<!-- Footer: an invitation, then a goodbye in three languages. Same on every page. -->
+<footer class="foot">
+  <div class="top">
+    <div class="pitch">
+      <p class="cta">There’s an elephant in your product. <em>I&nbsp;can&nbsp;help.</em></p>
+      <p class="open">Open to full-time product roles from March&nbsp;2027.</p>
+    </div>
+    <div class="contact">
+      <a class="talk" href="mailto:joshitan27@gmail.com">Let’s talk<span aria-hidden="true">›</span></a>
+      <div class="more">
+        <a href="mailto:joshitan27@gmail.com">joshitan27@gmail.com</a>
+        <a href="https://www.linkedin.com/in/tanvi-joshi-" target="_blank" rel="noopener">LinkedIn ›</a>
+        <a href="https://drive.google.com/file/d/11XNG0nGZ9f-9pLMSup1CHcdIypfCL9jw/view?usp=sharing" target="_blank" rel="noopener">Résumé ›</a>
+      </div>
+    </div>
+  </div>
+  <div class="base">
+    <img src="../../assets/img/tj-logo.png" alt="TJ">
+    <p class="thanks"><span lang="hi">धन्यवाद</span> <span class="sep">·</span> <span lang="ar" dir="rtl">شكراً</span> <span class="sep">·</span> Thank you<span class="dot">.</span></p>
+    <span class="copy">MFA UX Design, SCAD · © Tanvi Joshi</span>
+  </div>
+</footer>
+
+<a class="fab" href="#top" aria-label="Back to top" title="Back to top" tabindex="-1" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></a>
+
+<script>
+/* App screens for the tabs (case.js swaps them in) */
+window.APP_TABS = {
+  home: { img: '../../assets/img/nest/app-home.png', alt: 'App home in eco mode: Eco-man with a watering can, 78 now, Target 75, cooling for 20 minutes, a range from 63 to 79, and mode and schedule cards',
+    title: 'Status at a glance.', body: 'The current temperature, the target and the mode’s range sit together, with how long it will take to get there. Mode and schedule cards lead to the details, and Eco-man changes outfit with the mode.',
+    whyLabel: 'From testing', why: 'The range only made sense once it had a target on it.' },
+  schedule: { img: '../../assets/img/nest/app-schedule.png', alt: 'Weekly schedule for the living room on Wednesday: sleep until 8 am, eco until 5 pm, then comfort until 10:30 pm',
+    title: 'A week that runs itself.', body: 'Each room gets a daily timeline of modes. Pick a day, tap a block to change its time or mode, and apply it to matching days. There is always a mode set, unless the thermostat is off.',
+    whyLabel: 'Design rule', why: 'No gaps: the schedule always says what the room should be doing.' },
+  modes: { img: '../../assets/img/nest/app-modes.png', alt: 'Mode settings: default modes eco, comfort, sleep and away, each with a range and coloured icon, and a custom party mode',
+    title: 'Presets, plus your own.', body: 'Eco, comfort, sleep and away come built in. A custom mode gets its own range, icon and colour from an accessible palette, and the app’s main colour follows whichever mode is active.',
+    whyLabel: 'From testing', why: 'People asked to customise, so custom modes became a feature, not a buried setting.' },
+  analytics: { img: '../../assets/img/nest/app-analytics.png', alt: 'Analytics: last month 124 kWh and 9.92 dollars, both down, a usage curve, a Save Energy Now button and a temperature analysis by mode',
+    title: 'Data that ends in a suggestion.', body: 'Usage and cost by day, week, month or year; indoor against outdoor temperature; time spent in each mode. Save Energy Now switches every room to Eco in one tap.',
+    whyLabel: 'The character', why: 'Eco-man pops in to compare you with other households: “You are using 55 kWh and spending $4.20 less than other users!”' },
+  alerts: { img: '../../assets/img/nest/app-alerts.png', alt: 'Notifications: Energy Efficiency Warning, Cooler Weather Coming, Your Monthly Energy Report and High Humidity Detected, each with advice',
+    title: 'Nudges with a reason.', body: 'Each notification says what changed, why it matters and what to do: an efficiency warning, a cold night ahead, a monthly report, high humidity.',
+    whyLabel: 'From testing', why: 'Notifications got the most positive feedback of anything we tested.' }
+};
+/* preload the other screens so tabs switch instantly */
+Object.keys(window.APP_TABS).forEach(function (k) { var i = new Image(); i.src = window.APP_TABS[k].img; });
+
+/* The live thermostat: pick a mode and the dial, its colour and its range follow */
+(function () {
+  var LEAF = 'M20.5 3.5C11 3.5 4.5 8 4.5 15.5c0 1.4.3 2.7.8 3.8L3.8 20.8l1.1 1.1 1.5-1.5c1.1.6 2.4.9 3.9.9 7.4 0 10.2-7.2 10.2-17.8zM7.8 18.6c1.6-3.9 4.6-7 8.4-9-3.2 2.4-5.5 5.4-7 9.4z';
+  var SOFA = 'M5 10V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v2a2.5 2.5 0 0 1 2.5 2.5V18h-1.5v2h-2v-2H6v2H4v-2H2.5v-5.5A2.5 2.5 0 0 1 5 10zm2 2.5V15h10v-2.5a2.5 2.5 0 0 1 2-2.45V8a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v2.05a2.5 2.5 0 0 1 2 2.45z';
+  var MOON = 'M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z';
+  var M = {
+    eco: { name: 'eco', min: 63, max: 79, target: 75, c: '#95CE96', icon: LEAF,
+      body: 'Adaptive Eco reads the weather outside and holds the most efficient range. It’s the one mode you can’t adjust by hand.' },
+    comfort: { name: 'comfort', min: 71, max: 73, target: 72, c: '#FFC757', icon: SOFA,
+      body: 'For evenings at home: a narrow range that keeps the room where you like it. The schedule and the app turn yellow to match.' },
+    sleep: { name: 'sleep', min: 68, max: 72, target: 71, c: '#D1B7FF', icon: MOON,
+      body: 'A cooler range for the night. Lavender on the dial and in the app, so you can tell the mode before reading a word.' }
+  };
+  var LO = 60, HI = 82;
+  function pct(v) { return ((v - LO) / (HI - LO) * 100) + '%'; }
+  var dial = document.getElementById('dial');
+  if (!dial) return;
+  var q = function (s) { return dial.querySelector(s); };
+  var copy = document.querySelector('.dial-copy');
+  var btns = [].slice.call(document.querySelectorAll('[data-mode]'));
+  function set(id, anim) {
+    var m = M[id];
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-mode') === id ? 'true' : 'false'); });
+    var t = q('[data-d=target]'); t.textContent = m.target; t.style.color = m.c;
+    var md = q('[data-d=mode]'); md.style.color = m.c; md.querySelector('path').setAttribute('d', m.icon); md.querySelector('span').textContent = m.name;
+    var f = q('.nd-fill'); f.style.left = pct(m.min); f.style.width = ((m.max - m.min) / (HI - LO) * 100) + '%'; f.style.background = m.c;
+    q('.nd-dot.lo').style.left = pct(m.min); q('.nd-dot.hi').style.left = pct(m.max);
+    var mk = q('.nd-mark'); mk.style.left = pct(m.target); mk.style.background = m.c;
+    var a = q('.nd-lab.lo'), b = q('.nd-lab.hi'); a.style.left = pct(m.min); a.textContent = m.min; b.style.left = pct(m.max); b.textContent = m.max;
+    dial.setAttribute('aria-label', 'Thermostat in ' + m.name + ' mode: 78 degrees now, target ' + m.target + ', range ' + m.min + ' to ' + m.max);
+    copy.querySelector('[data-d=range]').textContent = 'Range ' + m.min + '–' + m.max + '°F';
+    copy.querySelector('[data-d=body]').textContent = m.body;
+    if (anim) { copy.classList.remove('swap'); void copy.offsetWidth; copy.classList.add('swap'); }
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { set(b.getAttribute('data-mode'), true); }); });
+  set('eco', false);
+})();
+</script>
+<script src="../../assets/js/site.js"></script>
+<script src="../../assets/js/case.js"></script>
+</body>
+</html>

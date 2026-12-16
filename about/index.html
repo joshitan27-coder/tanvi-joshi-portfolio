@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Tanvi Joshi</title>
+<meta name="description" content="Tanvi Joshi is a product and experience designer finishing her MFA in UX Design at SCAD. Grew up in Dubai, studied interior design in Mumbai, co-founded Food Post.">
+<meta property="og:title" content="About Tanvi Joshi — Product & Experience Designer">
+<meta property="og:description" content="A UX designer who thinks like a founder.">
+<meta property="og:type" content="profile">
+<link rel="icon" type="image/png" href="../assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&family=Tiro+Devanagari+Hindi&family=Noto+Naskh+Arabic:wght@500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- About page ---- */
+.aw{max-width:1400px;margin:0 auto;padding:0 40px}
+.in2{max-width:1120px;margin:0 auto}
+.eyebrow{margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.1em;color:var(--wine)}
+.h2a{margin:0;font:600 40px/1.1 var(--display);letter-spacing:-0.03em}
+.serif-w{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-0.01em;color:var(--wine)}
+.hand{font-family:Caveat,cursive;font-weight:600}
+.alink{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:17px;text-decoration:none;color:var(--wine);background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
+.alink:hover{text-decoration:underline;color:var(--wine)}
+@keyframes obSpin{to{transform:rotate(360deg)}}
+@keyframes obSpinBack{to{transform:rotate(-360deg)}}
+@keyframes obIn{from{opacity:0}to{opacity:1}}
+@keyframes obDraw{from{stroke-dashoffset:2200}to{stroke-dashoffset:0}}
+@keyframes obUp{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
+@keyframes abTwinkle{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes abPulse{0%{box-shadow:0 0 0 0 rgba(107,31,46,.35)}100%{box-shadow:0 0 0 14px rgba(107,31,46,0)}}
+@keyframes mlIn{from{opacity:0;transform:translate(-50%,-4px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes clBlink{0%,50%{opacity:1}50.01%,100%{opacity:0}}
+
+/* 01 · the orbit */
+.ob-stage{position:relative;width:100%;max-width:1320px;aspect-ratio:1320/760;margin:0 auto;container-type:inline-size}
+.ob-orbit{position:absolute;left:50%;top:0;width:57.58cqw;aspect-ratio:1/1;transform:translateX(-50%)}
+.ob-rings{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ob-rings circle{fill:none;stroke-width:1;stroke-dasharray:2200;animation:obDraw 1.8s .1s ease-out both}
+.ob-ring{position:absolute;inset:0;pointer-events:none;animation:obSpin 160s linear infinite}
+.ob-ring.inner{animation:obSpinBack 110s linear infinite}
+.ob-word{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:4px 8px;margin:0;cursor:pointer;pointer-events:auto;line-height:1;white-space:nowrap;animation:obIn .9s ease-out both;-webkit-tap-highlight-color:transparent;font:inherit}
+.ob-word:focus-visible{outline:2px solid var(--wine);outline-offset:4px;border-radius:8px}
+.ob-up{display:inline-block;animation:obSpinBack 160s linear infinite}
+.inner .ob-up{animation:obSpin 110s linear infinite}
+.ob-face{display:inline-block;font-size:calc(var(--fs) * 1cqw);transition:transform .45s var(--ease),opacity .35s ease}
+.ob-stage:hover .ob-ring,.ob-stage:hover .ob-up,.ob-stage:focus-within .ob-ring,.ob-stage:focus-within .ob-up{animation-play-state:paused}
+.ob-stage.has-on .ob-face{opacity:.22}
+.ob-stage .ob-word[aria-pressed=true]{z-index:10}
+.ob-stage .ob-word[aria-pressed=true] .ob-face{opacity:1;transform:scale(1.7)}
+.ob-center{position:absolute;left:50%;top:50%;width:23cqw;text-align:center;transform:translate(-50%,-50%);animation:obUp .9s .1s var(--ease) both}
+.ob-center .tag{margin:0 0 10px;font-size:14px;font-weight:500;color:var(--muted)}
+.ob-h1{margin:0;font:600 3.1cqw/1.06 var(--display);letter-spacing:-0.035em}
+.ob-def{margin:14px auto 0;min-height:70px;font-size:15px;line-height:1.45;color:var(--muted)}
+.ob-def .w{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--wine)}
+.ob-def .pos{font-size:13px}
+.ob-side{position:absolute}
+.ob-note{left:2%;bottom:14%;width:16%}
+.ob-note p{margin:0;font-size:1.9cqw;line-height:1.05;color:#1F3A2B}
+.ob-note svg{display:block;width:70%;margin-top:6px;overflow:visible}
+.ob-cred{right:2%;top:12%;width:16%;text-align:right}
+.ob-cred p{margin:0;font-size:1.06cqw;font-weight:500;line-height:1.5;color:var(--muted)}
+
+/* 02 · my turn */
+.split{display:flex;gap:72px;align-items:center}
+.polaroid{flex:0 1 380px;width:100%;max-width:380px}
+.polaroid div{background:#fff;padding:14px 14px 56px;border-radius:4px;box-shadow:0 24px 48px -28px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.04);transform:rotate(-3deg)}
+.polaroid img{display:block;width:100%;height:auto;border-radius:2px;background:var(--band)}
+.polaroid p{margin:14px 0 0;font-size:26px;text-align:center;line-height:1}
+.bio{flex:1 1 480px;min-width:0}
+.bio p{margin:0 0 16px;font-size:19px;line-height:1.55;color:var(--ink2)}
+.row-links{display:flex;flex-wrap:wrap;gap:0 32px}
+
+/* 02b · experience */
+.ex-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:32px}
+.ex-head .hint{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;font-size:14px;color:var(--muted)}
+.ex-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 56px;padding:0;list-style:none}
+.ex-stat{background:var(--band);border-radius:20px;padding:24px 22px 26px;transition:transform .4s var(--ease)}
+.ex-stat:hover{transform:translateY(-4px)}
+.ex-stat .k{margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--wine)}
+.ex-stat .v{margin:0;font:600 52px/1 var(--display);letter-spacing:-0.04em}
+.ex-stat .d{margin:10px 0 0;font-size:15px;line-height:1.4;color:var(--ink2)}
+.ex-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.ex-row{border-bottom:1px solid var(--hair)}
+.ex-btn{appearance:none;width:100%;background:none;border:0;margin:0;padding:24px 0;display:grid;grid-template-columns:48px 200px minmax(0,1fr) 28px;gap:0 24px;align-items:center;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.ex-btn:focus-visible{outline:2px solid var(--wine);outline-offset:4px;border-radius:8px}
+.ex-no{font-family:var(--hindi);font-size:17px;color:var(--wine)}
+.ex-date{font-size:14px;color:var(--muted)}
+.ex-org{display:block;font:600 24px/1.2 var(--display);letter-spacing:-0.025em;transition:color .3s ease}
+.ex-role{display:block;margin-top:2px;font-size:15px;color:var(--muted)}
+.ex-date-sm{display:none;margin-top:2px;font-size:13px;color:var(--muted)}
+.ex-plus{display:block;width:14px;height:14px;transition:transform .45s var(--ease)}
+.ex-peek{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.ex-peek > div{min-height:0;overflow:hidden}
+.ex-body{margin-left:296px;padding:0 0 30px;opacity:0;transition:opacity .4s ease}
+.ex-row.open .ex-peek{grid-template-rows:1fr}
+.ex-row.open .ex-body{opacity:1}
+.ex-row.open .ex-org{color:var(--wine)}
+.ex-row.open .ex-plus{transform:rotate(45deg)}
+.ex-inner{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:16px 40px;align-items:start}
+.ex-inner .peek{margin:0 0 14px;font-size:17px;line-height:1.55;color:var(--ink2)}
+.ex-tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ex-tag{display:inline-block;padding:5px 11px;border-radius:999px;background:var(--band);font-size:13px;color:var(--ink2)}
+.ex-stat2{margin:0;font:600 40px/1 var(--display);letter-spacing:-0.035em;color:var(--wine)}
+.ex-stat2 + p{margin:6px 0 12px;font-size:14px;line-height:1.4;color:var(--muted)}
+.ex-aside{margin:0;font-size:22px;line-height:1.1;color:#1F3A2B}
+.more-info{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 32px}
+.more-info .lab{grid-column:1/-1;margin:0;font-size:13px;font-weight:600;letter-spacing:.1em;color:var(--muted)}
+.awards2{grid-column:1/-1;margin-bottom:16px}
+.awards2 div{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ex-award{display:inline-flex;align-items:baseline;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--hair);font-size:14px;color:var(--ink2)}
+.ex-award b{font-weight:600;color:var(--ink)}
+/* three degrees: equal columns that fill the row, a line above each, the same gap everywhere */
+.edus{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px}
+.edu{margin:0;padding-top:14px;border-top:1px solid var(--hair);font-size:15px;line-height:1.5;color:var(--ink2)}
+@media (max-width:720px){.edus{grid-template-columns:minmax(0,1fr);gap:18px}}
+.edu b{display:block;margin-bottom:2px;font-weight:600;color:var(--ink)}
+
+/* 03 · route */
+.route-band{background:#FBFAF8;padding:96px 0}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;position:relative;list-style:none;margin:56px 0 0;padding:0}
+.route li{position:relative}
+.route li.route-line{position:absolute;left:8px;right:calc(25% - 32px);top:7px;border-top:2px dashed #D9D4CC}
+.route .dot{display:block;width:16px;height:16px;border-radius:50%;background:var(--ink);margin-bottom:24px}
+.route .dot.now{background:var(--wine)}
+.route .dot.next{background:#fff;border:2px solid var(--wine);animation:abPulse 1.8s ease-out infinite}
+.route .when{margin:0 0 6px;font-size:14px;font-weight:500;color:var(--muted)}
+.route .when.w{color:var(--wine)}
+.route h3{margin:0 0 8px;font:600 28px var(--display);letter-spacing:-0.02em}
+.route h3 [lang=ar]{font-family:var(--arabic);font-weight:500;font-size:20px;letter-spacing:0;color:var(--muted)}
+.route h3 [lang=hi]{font-family:var(--hindi);font-weight:400;font-size:22px;letter-spacing:0;color:var(--muted)}
+.route li > p:last-of-type{margin:0;font-size:15px;line-height:1.5;color:var(--muted)}
+
+/* 04 · off the clock */
+.clock{position:relative;padding:0 0 104px}
+.wire{height:96px;overflow:hidden}
+.wire svg{width:100%;height:96px;display:block}
+.bulbs{position:absolute;left:0;right:0;top:0;height:96px;pointer-events:none}
+.bulbs span{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#F4C66B;box-shadow:0 0 10px 3px rgba(244,198,107,.55);animation:abTwinkle 3s ease-in-out infinite}
+.things{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;list-style:none;margin:48px 0 0;padding:0}
+.thing{position:relative;height:260px;perspective:1100px;outline:none;transition:transform .4s var(--ease)}
+.thing.flip{cursor:pointer}
+.thing:hover,.thing:focus{transform:rotate(0deg) translateY(-6px)!important}
+.thing:focus-visible .side{box-shadow:0 0 0 2px var(--wine)}
+.flip-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .75s var(--ease)}
+.thing.flip:hover .flip-in,.thing.flip:focus .flip-in,.thing.flip.on .flip-in{transform:rotateY(180deg)}
+.side{position:absolute;inset:0;border-radius:6px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 12px 24px -20px rgba(0,0,0,.3)}
+.front{padding:24px 24px 26px;display:flex;flex-direction:column;justify-content:space-between}
+.front h3{margin:0 0 6px;font:600 22px/1.2 var(--display);letter-spacing:-0.02em}
+.front p{margin:0;font-size:15px;line-height:1.45;color:var(--ink2);padding-right:22px}
+.back{transform:rotateY(180deg);background:#F2EFEA}
+.back img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.back .cap{position:absolute;left:10px;bottom:10px;margin:0;padding:4px 10px 5px;border-radius:999px;background:rgba(255,255,255,.9);font-size:20px;line-height:1;color:var(--ink)}
+.turn{position:absolute;right:14px;bottom:14px;width:16px;height:16px;color:var(--muted)}
+
+/* 05 · closing arc */
+.closing{padding-top:104px;padding-bottom:112px;border-top:1px solid #F0F0F2;text-align:center}
+.cl-stage{position:relative;width:100%;max-width:840px;aspect-ratio:840/440;margin:0 auto;container-type:inline-size}
+.cl-arc{position:absolute;inset:0}
+.cl-arc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cl-word{position:absolute;white-space:nowrap;font-size:1.79cqw;line-height:1;opacity:.6;animation:obIn 1s ease-out both}
+.cl-h2{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:66cqw;margin:0;font:600 4.6cqw/1.1 var(--display);letter-spacing:-0.035em}
+.cl-caret{display:inline-block;width:.06em;height:.9em;margin-left:.06em;vertical-align:-.08em;background:var(--wine);animation:clBlink 1.1s steps(1) infinite}
+.closing .sub{margin:28px auto 0;max-width:520px;font-size:19px;line-height:1.5;color:var(--muted);text-wrap:balance}
+.closing .row-links{margin-top:20px;justify-content:center}
+.ml-wrap{position:relative;display:inline-flex}
+.ml-pop{position:absolute;left:50%;top:100%;transform:translateX(-50%);padding-top:8px;z-index:30;animation:mlIn .25s var(--ease) both}
+.ml-pop[hidden]{display:none}
+.ml-card{display:flex;flex-direction:column;width:280px;padding:6px;background:#fff;border:1px solid var(--hair);border-radius:18px;box-shadow:0 24px 48px -24px rgba(0,0,0,.28);text-align:left}
+.ml-opt{appearance:none;text-align:left;display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 12px;border:0;border-radius:12px;background:none;font:inherit;color:var(--ink);text-decoration:none;cursor:pointer;transition:background .2s ease}
+.ml-opt:hover{background:var(--band);color:var(--ink)}
+.ml-opt:focus-visible{outline:2px solid var(--wine);outline-offset:-2px}
+.ml-opt svg{flex:none}
+.ml-t{display:block;font-size:15px;font-weight:500;line-height:1.3}
+.ml-s{display:block;font-size:13px;line-height:1.3;color:var(--muted)}
+
+@media (max-width:860px){
+  .aw{padding:0 20px}
+  .ob-stage{aspect-ratio:auto;padding:8px 0 24px}
+  .ob-orbit{position:static;width:auto;aspect-ratio:auto;transform:none;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px}
+  .ob-rings,.ob-side{display:none}
+  .ob-ring{display:contents}
+  .ob-center{position:static;transform:none;width:100%;margin:40px 0 24px;animation:none;order:-1}
+  .ob-h1{font-size:38px}
+  .ob-word{position:relative;left:auto!important;top:auto!important;transform:none;min-height:44px}
+  .ob-stage .ob-up,.ob-stage .inner .ob-up{animation:none}
+  .ob-face{font-size:clamp(20px,calc(var(--fs) * 6px),32px)}
+  .ob-stage .ob-word[aria-pressed=true] .ob-face{transform:scale(1.15)}
+  .split{flex-direction:column;gap:48px}
+  .ex-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .ex-stat .v{font-size:40px}
+  .ex-btn{grid-template-columns:36px minmax(0,1fr) 24px;padding:20px 0}
+  .ex-date{display:none}
+  .ex-date-sm{display:block}
+  .ex-body{margin-left:60px}
+  .ex-inner{grid-template-columns:minmax(0,1fr)}
+  .route{grid-template-columns:minmax(0,1fr);gap:28px}
+  .route li.route-line{display:none}
+  .things{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .thing{height:244px}
+  .front{padding:20px 18px 22px}
+  .front p{font-size:14px}
+  .cl-stage{aspect-ratio:auto}
+  .cl-arc{display:none}
+  .cl-h2{position:static;transform:none;width:auto;font-size:34px}
+  .h2a{font-size:32px}
+}
+@media (max-width:560px){.things{grid-template-columns:minmax(0,1fr)}.thing{height:220px}.ex-body{margin-left:0}}
+</style>
+</head>
+<body data-nudge>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="../"><img src="../assets/img/tj-logo.png" alt="">Tanvi Joshi</a>
+      <div class="links">
+        <a href="../#work">Work</a>
+        <a href="./" aria-current="page">About</a>
+        <a href="https://drive.google.com/file/d/11XNG0nGZ9f-9pLMSup1CHcdIypfCL9jw/view?usp=sharing" target="_blank" rel="noopener">Résumé</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 01 · The orbit: what friends say, slowly circling -->
+<section class="aw" style="padding-top:24px;padding-bottom:24px" aria-label="What people think of me">
+  <div class="ob-stage">
+    <div class="ob-orbit">
+      <svg class="ob-rings" aria-hidden="true" viewBox="0 0 760 760">
+        <circle cx="380" cy="380" r="350" stroke="#E3E3E8" vector-effect="non-scaling-stroke"/>
+        <circle cx="380" cy="380" r="224" stroke="#ECECF0" vector-effect="non-scaling-stroke" style="animation-delay:.3s"/>
+      </svg>
+      <div class="ob-ring outer"></div>
+      <div class="ob-ring inner"></div>
+      <div class="ob-center">
+        <p class="tag">About me</p>
+        <h1 class="ob-h1">What do I come across as to&nbsp;<span class="serif-w">people</span>?</h1>
+        <p class="ob-def" aria-live="polite">Twenty-four words from my friends, in orbit.</p>
+      </div>
+    </div>
+    <div class="ob-side ob-note" aria-hidden="true">
+      <p class="hand">hover to stop<br>the world</p>
+      <svg viewBox="0 0 120 60"><path d="M6 10 C 30 50, 70 54, 112 30" fill="none" stroke="#1F3A2B" stroke-width="1.6" stroke-linecap="round"/><path d="M100 24 L113 30 L104 41" fill="none" stroke="#1F3A2B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="ob-side ob-cred"><p>MFA UX Design, SCAD<br>Product &amp; Experience Designer</p></div>
+  </div>
+</section>
+
+<!-- 02 · My turn -->
+<section class="aw" style="padding-top:96px;padding-bottom:96px;border-top:1px solid #F0F0F2">
+  <div class="in2 split">
+    <figure class="polaroid" style="margin:0">
+      <div>
+        <img src="../assets/img/about/tanvi.jpg" alt="Tanvi Joshi, smiling, in a light grey top" width="400" height="400">
+        <p class="hand">hi, it’s me</p>
+      </div>
+    </figure>
+    <div class="bio">
+      <p class="eyebrow">MY TURN</p>
+      <h2 class="h2a" style="margin-bottom:24px">A UX designer who thinks like a founder.</h2>
+      <p>I’m Tanvi, a product and experience designer finishing my MFA in UX Design at SCAD. I grew up in Dubai, studied interior design in Mumbai, and co-founded a food brand, Food Post, before moving into UX full time.</p>
+      <p style="margin-bottom:28px">Running a business taught me to design for what matters: what users need, what the business needs, and what can actually ship. My interior design years taught me to watch how people behave, not just what they say. I bring both to every product I work on.</p>
+      <div class="row-links">
+        <a class="alink" href="../#work">See the work <span aria-hidden="true">›</span></a>
+        <a class="alink" href="https://drive.google.com/file/d/11XNG0nGZ9f-9pLMSup1CHcdIypfCL9jw/view?usp=sharing" target="_blank" rel="noopener">Résumé <span aria-hidden="true">›</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02b · Experience: the short version, peek on hover -->
+<section class="aw" style="padding-top:24px;padding-bottom:104px">
+  <div class="in2">
+    <div class="ex-head">
+      <div><p class="eyebrow">WHERE I’VE WORKED</p><h2 class="h2a">The receipts.</h2></div>
+      <p class="hint"><span class="hint-text">Hover over a role for a peek.</span><a class="alink" href="https://drive.google.com/file/d/11XNG0nGZ9f-9pLMSup1CHcdIypfCL9jw/view?usp=sharing" target="_blank" rel="noopener" style="font-size:15px">Full résumé <span aria-hidden="true">›</span></a></p>
+    </div>
+    <ul class="ex-stats" aria-label="Highlights">
+      <li class="ex-stat"><p class="k">DELOITTE × SCADPRO</p><p class="v">35%</p><p class="d">shorter wait times projected for Kentucky’s HHS</p></li>
+      <li class="ex-stat"><p class="k">FOOD POST</p><p class="v">+10%</p><p class="d">engagement and retention, from testing our core flows</p></li>
+      <li class="ex-stat"><p class="k">INDIGO DESIGN AWARDS</p><p class="v">Gold</p><p class="d">for Do Nthg., plus Silver for the SBC website</p></li>
+      <li class="ex-stat"><p class="k">DIVISION 9, DUBAI</p><p class="v">−18%</p><p class="d">navigation confusion across eight commercial sites</p></li>
+    </ul>
+    <ul class="ex-list"></ul>
+    <div class="more-info">
+      <div class="awards2">
+        <p class="lab">RECOGNITION</p>
+        <div>
+          <span class="ex-award"><b>Indigo Gold</b> Do Nthg.</span>
+          <span class="ex-award"><b>Indigo Silver</b> SBC website redesign</span>
+          <span class="ex-award"><b>IDA Honorable Mention</b> Do Nthg.</span>
+          <span class="ex-award"><b>Red Dot &amp; iF nominee</b> Do Nthg.</span>
+        </div>
+      </div>
+      <p class="lab">EDUCATION</p>
+      <div class="edus">
+        <p class="edu"><b>MFA, User Experience Design</b>SCAD, Savannah · GPA 3.8 · March 2027</p>
+        <p class="edu"><b>BFA, Interior Design</b>ISDI Parsons, Mumbai</p>
+        <p class="edu"><b>BA, Sociology</b>University of Mumbai</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · How I got here -->
+<section class="route-band">
+  <div class="aw">
+    <div class="in2">
+      <p class="eyebrow">THE ROUTE SO FAR</p>
+      <h2 class="h2a">Three cities, one habit of noticing.</h2>
+      <ol class="route">
+        <li aria-hidden="true" class="route-line"></li>
+        <li><span class="dot"></span><p class="when">Where it started</p><h3>Dubai <span lang="ar" dir="rtl">دبي</span></h3><p>Grew up here.</p></li>
+        <li><span class="dot"></span><p class="when">Rooms, then a food brand</p><h3>Mumbai <span lang="hi">मुंबई</span></h3><p>Interior design undergrad, then co-founded Food Post in 2023.</p></li>
+        <li><span class="dot now"></span><p class="when w">Right now</p><h3>Savannah</h3><p>MFA in UX Design at SCAD.</p></li>
+        <li><span class="dot next"></span><p class="when w">Next?</p><h3>Your team</h3><p>Graduating March 2027. Open to full-time product roles.</p><a class="alink" href="mailto:joshitan27@gmail.com" style="font-size:15px">Say hello <span aria-hidden="true">›</span></a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · Off the clock (fairy lights, like my room) -->
+<section class="clock">
+  <div class="wire" aria-hidden="true"><svg viewBox="0 0 1440 96" preserveAspectRatio="none"><path d="M0 10 Q 180 86 360 30 T 720 30 T 1080 30 T 1440 10" fill="none" stroke="#C9C4BC" stroke-width="1"/></svg></div>
+  <div class="bulbs" aria-hidden="true"></div>
+  <div class="aw">
+    <div class="in2">
+      <p class="eyebrow" style="margin-top:24px">MY LITTLE WORLD</p>
+      <h2 class="h2a">Off the clock.</h2>
+      <ul class="things"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · Close the loop: the same 24 words, now an arc waiting for one more -->
+<section class="aw closing">
+  <div class="cl-stage">
+    <div class="cl-arc" aria-hidden="true">
+      <svg viewBox="0 0 840 440" preserveAspectRatio="none"><path d="M120 430 A300 300 0 0 1 720 430" fill="none" stroke="#ECECF0" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+    </div>
+    <h2 class="cl-h2">Twenty-four words so far.<br>The next one is <span class="serif-w">yours</span><span class="cl-caret" aria-hidden="true"></span></h2>
+  </div>
+  <p class="sub">Let’s work on something together. Then tell me what you’d&nbsp;add.</p>
+  <div class="row-links">
+    <span class="ml-wrap">
+      <button type="button" class="alink ml-trigger" aria-expanded="false" aria-controls="ml-menu">Say hello <span aria-hidden="true">›</span></button>
+      <span id="ml-menu" class="ml-pop" hidden>
+        <span class="ml-card">
+          <button type="button" class="ml-opt ml-copy">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#1D1D1F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>
+            <span><span class="ml-t">Copy email</span><span class="ml-s">joshitan27@gmail.com</span></span>
+          </button>
+          <a class="ml-opt" href="mailto:joshitan27@gmail.com?subject=Hi%20Tanvi">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#1D1D1F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+            <span><span class="ml-t">Open your email app</span><span class="ml-s">Starts a new message to me</span></span>
+          </a>
+        </span>
+      </span>
+    </span>
+    <a class="alink" href="https://www.linkedin.com/in/tanvi-joshi-" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">›</span></a>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer: an invitation, then a goodbye in three languages. Same on every page. -->
+<footer class="foot">
+  <div class="top">
+    <div class="pitch">
+      <p class="cta">There’s an elephant in your product. <em>I&nbsp;can&nbsp;help.</em></p>
+      <p class="open">Open to full-time product roles from March&nbsp;2027.</p>
+    </div>
+    <div class="contact">
+      <a class="talk" href="mailto:joshitan27@gmail.com">Let’s talk<span aria-hidden="true">›</span></a>
+      <div class="more">
+        <a href="mailto:joshitan27@gmail.com">joshitan27@gmail.com</a>
+        <a href="https://www.linkedin.com/in/tanvi-joshi-" target="_blank" rel="noopener">LinkedIn ›</a>
+        <a href="https://drive.google.com/file/d/11XNG0nGZ9f-9pLMSup1CHcdIypfCL9jw/view?usp=sharing" target="_blank" rel="noopener">Résumé ›</a>
+      </div>
+    </div>
+  </div>
+  <div class="base">
+    <img src="../assets/img/tj-logo.png" alt="TJ">
+    <p class="thanks"><span lang="hi">धन्यवाद</span> <span class="sep">·</span> <span lang="ar" dir="rtl">شكراً</span> <span class="sep">·</span> Thank you<span class="dot">.</span></p>
+    <span class="copy">MFA UX Design, SCAD · © Tanvi Joshi</span>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+<script>
+{
+  const FONT = { t: "'Inter Tight', Inter, sans-serif", s: "'Instrument Serif', serif", c: 'Caveat, cursive' };
+  const COL = { k: '#1D1D1F', b: '#6B1F2E', g: '#1F3A2B', m: '#6E6E73' };
+  /* word, font, size in px at a 1320px stage, colour, part of speech, dictionary entry */
+  const OUTER = [
+    ['magnetic', 't', 30, 'k', 'adj.', 'having a quality that draws people in.'],
+    ['punctual', 't', 20, 'm', 'adj.', 'happening or doing something at the agreed time.'],
+    ['ingenious', 'c', 38, 'g', 'adj.', 'clever, original and inventive.'],
+    ['polished', 's', 34, 'b', 'adj.', 'refined, accomplished and carefully finished.'],
+    ['princess', 'c', 40, 'b', 'n.', 'a royal daughter. Also, apparently, me.'],
+    ['independent', 't', 20, 'm', 'adj.', 'thinking and acting for yourself.'],
+    ['wholesome', 'c', 34, 'g', 'adj.', 'good-hearted, and good for the soul.'],
+    ['grounded', 's', 36, 'g', 'adj.', 'sensible, steady and down to earth.'],
+    ['hard-working', 't', 21, 'k', 'adj.', 'putting real effort into the work.'],
+    ['endearing', 's', 32, 'b', 'adj.', 'easy to grow fond of.'],
+    ['confident', 't', 26, 'k', 'adj.', 'sure of yourself and what you can do.'],
+    ['organized', 'c', 34, 'b', 'adj.', 'arranged in a systematic way; efficient.'],
+    ['intelligent', 's', 30, 'k', 'adj.', 'able to learn, understand and think things through.']
+  ];
+  const INNER = [
+    ['curious', 's', 34, 'b', 'adj.', 'eager to know or learn something.'],
+    ['fun', 't', 36, 'g', 'adj.', 'enjoyable to be around.'],
+    ['warm', 'c', 38, 'b', 'adj.', 'friendly, kind and easy to be around.'],
+    ['honest', 't', 20, 'm', 'adj.', 'truthful and sincere.'],
+    ['sassy', 'c', 36, 'b', 'adj.', 'lively, bold and a little cheeky.'],
+    ['witty', 's', 34, 'k', 'adj.', 'quick with a clever, funny line.'],
+    ['bold', 't', 34, 'b', 'adj.', 'willing to take risks; brave and confident.'],
+    ['genuine', 'c', 34, 'g', 'adj.', 'truly what it seems; sincere.'],
+    ['smart', 't', 24, 'k', 'adj.', 'quick-witted and clever.'],
+    ['caring', 'c', 34, 'b', 'adj.', 'showing kindness and concern for others.'],
+    ['pretty', 's', 32, 'k', 'adj.', 'attractive in a delicate, graceful way.']
+  ];
+  const style = d => `--fs:${(d[2] / 13.2).toFixed(3)};font-family:${FONT[d[1]]};font-style:${d[1] === 's' ? 'italic' : 'normal'};font-weight:${d[1] === 's' ? 400 : 600};letter-spacing:${d[1] === 't' ? '-0.03em' : '0'};color:${COL[d[3]]}`;
+
+  /* ---- 01 · the orbit ---- */
+  const stage = document.querySelector('.ob-stage');
+  const def = document.querySelector('.ob-def');
+  const IDLE = 'Twenty-four words from my friends, in orbit.';
+  function ring(el, list, radius, start, offset) {
+    list.forEach((d, i) => {
+      const a = (start + 360 * i / list.length) * Math.PI / 180;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'ob-word'; b.setAttribute('aria-pressed', 'false');
+      b.style.left = (50 + radius * Math.cos(a)).toFixed(3) + '%';
+      b.style.top = (50 + radius * Math.sin(a)).toFixed(3) + '%';
+      b.style.animationDelay = (0.3 + (i + offset) * 0.045).toFixed(2) + 's';
+      b.innerHTML = `<span class="ob-up"><span class="ob-face" style="${style(d)}"></span></span>`;
+      b.querySelector('.ob-face').textContent = d[0];
+      b.dataset.i = JSON.stringify([d[0], d[4], d[5]]);
+      el.append(b);
+    });
+  }
+  ring(stage.querySelector('.outer'), OUTER, 46.05, -90, 0);
+  ring(stage.querySelector('.inner'), INNER, 29.47, -72, 13);
+  const words = [...stage.querySelectorAll('.ob-word')];
+  function pick(btn) {
+    words.forEach(w => w.setAttribute('aria-pressed', w === btn ? 'true' : 'false'));
+    stage.classList.toggle('has-on', !!btn);
+    def.textContent = '';
+    if (!btn) { def.textContent = IDLE; return; }
+    const [w, pos, d] = JSON.parse(btn.dataset.i);
+    const ws = document.createElement('span'); ws.className = 'w'; ws.textContent = w;
+    const ps = document.createElement('span'); ps.className = 'pos'; ps.textContent = ' ' + pos;
+    def.append(ws, ps, document.createElement('br'), d.charAt(0).toUpperCase() + d.slice(1));
+  }
+  words.forEach(w => {
+    w.addEventListener('mouseenter', () => pick(w));
+    w.addEventListener('focus', () => pick(w));
+    w.addEventListener('click', () => pick(w));
+    w.addEventListener('blur', () => pick(null));
+  });
+  stage.addEventListener('mouseleave', () => pick(null));
+
+  /* ---- 02b · experience, from the résumé (Dec 2026) ---- */
+  const J = [
+    { org: 'Food Post', role: 'UX Designer & Co-Founder', place: 'Mumbai', dates: 'Nov 2023 – now', peek: 'I design our mobile and web product end to end, turning customer interviews into priorities with our engineers. I also built, and still look after, the Figma design system behind it.', stat: '+10%', statLabel: 'engagement and retention, after usability tests and A/B experiments', aside: 'founder life: also head of everything else', tags: ['Product design', 'A/B testing', 'Design systems'] },
+    { org: 'SCADask', role: 'Research Writer', place: 'Savannah', dates: 'Sep 2026 – now', peek: 'I lead stakeholder interviews and research synthesis for a Deloitte study on physical AI in U.S. government.', aside: 'Deloitte, the sequel', tags: ['Stakeholder interviews', 'Synthesis', 'Physical AI'] },
+    { org: 'Deloitte × SCADpro', role: 'UX Designer & Project Lead', place: 'Savannah', dates: 'Sep – Nov 2025', peek: 'I led a multidisciplinary team redesigning intake at Kentucky’s HHS as one connected service, physical and digital. We mapped the friction through interviews and contextual inquiry across three government departments, and I designed 70+ screens and high-fidelity prototypes.', stat: '35%', statLabel: 'shorter citizen wait times, projected', aside: '3 departments, 1 lobby, 70+ screens', tags: ['Service design', 'Contextual inquiry', 'Team lead'], href: '../work/hhs-kentucky-lobby/', linkText: 'Read the case study' },
+    { org: 'Division 9 LLC', role: 'Project Manager, Spatial UX', place: 'Dubai', dates: 'Jan – Jun 2023', peek: 'I watched how people actually moved through eight commercial sites, then redesigned the wayfinding around what they did.', stat: '−18%', statLabel: 'navigation confusion', aside: 'UX, before I called it UX', tags: ['Observation', 'Wayfinding', 'Spatial UX'] }
+  ];
+  const HI = ['०१', '०२', '०३', '०४'];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const list = document.querySelector('.ex-list');
+  list.innerHTML = J.map((j, i) => `
+    <li class="ex-row">
+      <button type="button" class="ex-btn" aria-expanded="false" aria-controls="ex-${i}">
+        <span class="ex-no" lang="hi" aria-hidden="true">${HI[i]}</span>
+        <span class="ex-date">${esc(j.dates)}</span>
+        <span style="min-width:0"><span class="ex-org">${esc(j.org)}</span><span class="ex-role">${esc(j.role)} · ${esc(j.place)}</span><span class="ex-date-sm">${esc(j.dates)}</span></span>
+        <svg class="ex-plus" aria-hidden="true" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="#1D1D1F" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <div class="ex-peek" id="ex-${i}"><div><div class="ex-body"><div class="ex-inner">
+        <div>
+          <p class="peek">${esc(j.peek)}</p>
+          <div class="ex-tags">${j.tags.map(t => `<span class="ex-tag">${esc(t)}</span>`).join('')}${j.href ? `<a class="alink" href="${j.href}" style="font-size:15px;margin-left:8px">${esc(j.linkText)} <span aria-hidden="true">›</span></a>` : ''}</div>
+        </div>
+        <div>${j.stat ? `<p class="ex-stat2">${esc(j.stat)}</p><p>${esc(j.statLabel)}</p>` : ''}<p class="ex-aside hand">${esc(j.aside)}</p></div>
+      </div></div></div></div>
+    </li>`).join('');
+  const rows = [...list.children];
+  const canHover = matchMedia('(hover:hover)').matches;
+  if (!canHover) document.querySelector('.hint-text').textContent = 'Tap a role for a peek.';
+  function openRow(r) {
+    rows.forEach(x => { const on = x === r; x.classList.toggle('open', on); x.querySelector('.ex-btn').setAttribute('aria-expanded', on ? 'true' : 'false'); });
+  }
+  rows.forEach(r => {
+    const b = r.querySelector('.ex-btn');
+    if (canHover) b.addEventListener('mouseenter', () => openRow(r));
+    b.addEventListener('click', () => openRow(r.classList.contains('open') && !canHover ? null : r));
+    b.addEventListener('focus', () => openRow(r));
+  });
+  if (canHover) list.addEventListener('mouseleave', () => openRow(null));
+
+  /* ---- 04 · fairy lights hang along the same curve as the wire ---- */
+  const bulbs = document.querySelector('.bulbs');
+  for (let k = 0; k < 16; k++) {
+    const t = (k + 0.5) / 16, x = t * 1440; let y;
+    if (x < 360) { const u = x / 360; y = (1 - u) ** 2 * 10 + 2 * (1 - u) * u * 86 + u * u * 30; }
+    else if (x < 1080) { const s = (x - 360) % 360 / 360, cp = Math.floor((x - 360) / 360) === 0 ? -26 : 86; y = (1 - s) ** 2 * 30 + 2 * (1 - s) * s * cp + s * s * 30; }
+    else { const v = (x - 1080) / 360; y = (1 - v) ** 2 * 30 + 2 * (1 - v) * v * -26 + v * v * 10; }
+    const b = document.createElement('span');
+    b.style.left = (t * 100).toFixed(2) + '%'; b.style.top = y.toFixed(1) + 'px';
+    b.style.animationDuration = (2.4 + (k * 5) % 4 * 0.6).toFixed(1) + 's';
+    b.style.animationDelay = (-(k * 0.7) % 3).toFixed(1) + 's';
+    bulbs.append(b);
+  }
+
+  /* ---- 04 · off the clock: cards with a photo flip over; the rest stay put ---- */
+  const ICON = {
+    cook: 'M4 11h16v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2 11h20M9 7c0-1.2 1-1.2 1-2.4M14 7c0-1.2 1-1.2 1-2.4',
+    bowl: 'M3 12h18a9 9 0 0 1-18 0zM13 3l-3.5 7M19 4l-5.5 6',
+    plane: 'M22 2 11 13M22 2l-7 20-4-9-9-4z',
+    arch: 'M2 21h20M5 21v-10M9.5 21v-10M14.5 21v-10M19 21v-10M2 10.5h20L12 3z',
+    hike: 'M2.5 20 9 8.5l4 6.5 3-4.5 5.5 9.5zM7.3 11.5l1.7 1.2 1.6-1',
+    yoga: 'M12 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM12 9v5M6 12l6 2.5 6-2.5M4.5 19.5c2.3-2 5-3 7.5-3s5.2 1 7.5 3',
+    music: 'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
+    paw: 'M12 12.5c-3 0-5 3-5 5 0 1.5 1.2 2.5 2.7 2.2l2.3-.5 2.3.5c1.5.3 2.7-.7 2.7-2.2 0-2-2-5-5-5zM6.5 10.5a1.6 1.6 0 1 1 0-.1zM10.5 7a1.6 1.6 0 1 1 0-.1zM15.5 7a1.6 1.6 0 1 1 0-.1zM19 10.5a1.6 1.6 0 1 1 0-.1z',
+    leaf: 'M12 21v-9M12 12C12 8 9 6 5 6c0 4 3 6 7 6zM12 14.5c0-3 2.5-5 6-5 0 3-2.5 5-6 5z'
+  };
+  const T = [
+    ['Cooking', 'Recipes are just user flows you get to eat.', 'cook', '#FFF4CC', -1.5, 'cooking.jpg', '50% 50%', 'from my kitchen'],
+    ['New cuisines', 'If I can’t pronounce it yet, I’m ordering it.', 'bowl', '#F8E2E5', 1],
+    ['Travel', 'Every new city is a little field study.', 'plane', '#E3EDE4', -1],
+    ['Architecture', 'The interior designer in me still looks up first.', 'arch', '#F5F5F7', 1.5],
+    ['Hiking', 'The best ideas show up a couple of miles in.', 'hike', '#FFF4CC', -1, 'hiking.jpg', '50% 0%', 'out on a trail'],
+    ['Yoga & Pilates', 'Where I go to do nothing, on purpose.', 'yoga', '#E3EDE4', 1, 'yoga.jpg', '60% 50%', 'on the mat'],
+    ['Dance', 'Been at it since I was about this tall.', 'music', '#F8E2E5', -1.5, 'dance.jpg', '50% 40%', 'day one'],
+    ['Dogs', 'Meet Leo. He outranks everyone on this page.', 'paw', '#FFF4CC', 1.5, 'leo.jpg', '50% 40%', 'Leo'],
+    ['Plants', 'A long-term research study in keeping things alive.', 'leaf', '#E3EDE4', -1]
+  ];
+  const svg = (d, cls, size) => `<svg ${cls ? `class="${cls}"` : ''} aria-hidden="true" viewBox="0 0 24 24" ${size ? `width="${size}" height="${size}"` : ''} fill="none" stroke="currentColor" stroke-width="${cls ? 1.8 : 1.6}" stroke-linecap="round" stroke-linejoin="round" style="display:block">${d}</svg>`;
+  document.querySelector('.things').innerHTML = T.map(([name, line, ic, bg, rot, img, pos, cap]) => `
+    <li class="thing${img ? ' flip' : ''}"${img ? ` tabindex="0" aria-label="${esc(name)}: ${esc(line)} Hover or tap to see a photo."` : ''} style="transform:rotate(${rot}deg)">
+      <div class="flip-in">
+        <div class="side front" style="background:${bg}">
+          ${svg(`<path d="${ICON[ic]}"/>`, '', 28)}
+          <div><h3>${esc(name)}</h3><p>${esc(line)}</p></div>
+          ${img ? svg('<path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/>', 'turn') : ''}
+        </div>
+        ${img ? `<div class="side back" aria-hidden="true"><img src="../assets/img/about/${img}" alt="" loading="lazy" style="object-position:${pos}"><p class="cap hand">${esc(cap)}</p></div>` : ''}
+      </div>
+    </li>`).join('');
+  /* Touch screens: tap a photo card to turn it, tap again to turn it back */
+  document.querySelectorAll('.thing.flip').forEach(c => {
+    c.addEventListener('click', () => { if (!canHover) c.classList.toggle('on'); });
+    c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.classList.toggle('on'); } });
+  });
+
+  /* ---- 05 · the same 24 words, laid on an arc ---- */
+  const all = [];
+  for (let q = 0; q < Math.max(OUTER.length, INNER.length); q++) { if (OUTER[q]) all.push(OUTER[q]); if (INNER[q]) all.push(INNER[q]); }
+  const arc = document.querySelector('.cl-arc');
+  all.forEach((d, i) => {
+    const deg = 180 - 180 * i / (all.length - 1), r = deg * Math.PI / 180;
+    const x = 420 + 360 * Math.cos(r), y = 430 - 360 * Math.sin(r);
+    const s = document.createElement('span');
+    s.className = 'cl-word'; s.textContent = d[0];
+    s.style.cssText = `left:${(x / 840 * 100).toFixed(2)}%;top:${(y / 440 * 100).toFixed(2)}%;transform:translate(-50%,-50%) rotate(${(deg > 90 ? 180 - deg : -deg).toFixed(1)}deg);font-family:${FONT[d[1]]};font-style:${d[1] === 's' ? 'italic' : 'normal'};font-weight:${d[1] === 's' ? 400 : 600};color:${COL[d[3]]};animation-delay:${(i * 0.04).toFixed(2)}s`;
+    arc.append(s);
+  });
+
+  /* ---- 05 · Say hello: copy the email or open a mail app ---- */
+  const wrap = document.querySelector('.ml-wrap'), trig = wrap.querySelector('.ml-trigger'), pop = wrap.querySelector('.ml-pop');
+  const copyT = wrap.querySelector('.ml-copy .ml-t');
+  function setMenu(open) { pop.hidden = !open; trig.setAttribute('aria-expanded', open ? 'true' : 'false'); if (!open) copyT.textContent = 'Copy email'; }
+  if (canHover) { wrap.addEventListener('mouseenter', () => setMenu(true)); wrap.addEventListener('mouseleave', () => setMenu(false)); }
+  trig.addEventListener('click', () => setMenu(pop.hidden));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { setMenu(false); trig.focus(); } });
+  document.addEventListener('click', e => { if (!wrap.contains(e.target)) setMenu(false); });
+  wrap.querySelector('.ml-copy').addEventListener('click', () => {
+    const addr = 'joshitan27@gmail.com';
+    const ok = () => { copyT.textContent = 'Copied ✓'; };
+    const fallback = () => {
+      try {
+        const t = document.createElement('textarea'); t.value = addr; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.append(t); t.select(); const done = document.execCommand('copy'); t.remove();
+        copyT.textContent = done ? 'Copied ✓' : 'Press ⌘C / Ctrl+C to copy';
+      } catch (err) { copyT.textContent = 'Press ⌘C / Ctrl+C to copy'; }
+    };
+    try { navigator.clipboard ? navigator.clipboard.writeText(addr).then(ok, fallback) : fallback(); } catch (err) { fallback(); }
+  });
+}
+</script>
+</body>
+</html>

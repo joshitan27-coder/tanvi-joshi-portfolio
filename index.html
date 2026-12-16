@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanvi Joshi — Product &amp; Experience Designer</title>
+<meta name="description" content="Tanvi Joshi is a product and experience designer finishing her MFA in UX Design at SCAD. Selected work: HHS Kentucky Lobby, Do Nthg., and Google Nest.">
+<meta property="og:title" content="Tanvi Joshi — Product & Experience Designer">
+<meta property="og:description" content="I design for what people mean. MFA UX Design, SCAD · Graduating March 2027.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&family=Tiro+Devanagari+Hindi&family=Noto+Naskh+Arabic:wght@500&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+/* ---- Homepage only ---- */
+.hero{min-height:640px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-top:24px;padding-bottom:40px}
+.greet{margin:0 0 28px;min-height:36px;font-size:21px;color:var(--ink2);animation:tjUp .8s var(--ease) both}
+.greet .word{display:inline-block;color:var(--ink);animation:tjFade .6s ease both}
+.greet .word[lang=hi]{font-family:var(--hindi);font-size:24px}
+.greet .word[lang=ar]{font-family:var(--arabic);font-size:24px}
+h1{margin:0;font:600 clamp(44px,6.6vw,96px)/1.04 var(--display);letter-spacing:-0.045em;animation:tjUp .9s .1s var(--ease) both}
+h1 .sw{margin:0 .12em 0 .06em}
+.word-pair{display:inline-block;position:relative;min-width:2.5em;text-align:left}
+.word-pair .say{position:absolute;left:0;top:0;color:var(--faint)}
+.word-pair .meant{display:inline-block;font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-0.01em;color:var(--wine)}
+.sub{margin:28px 0 0;color:var(--muted);animation:tjUp .9s .2s var(--ease) both}
+.sub span{white-space:nowrap}
+.down{margin-top:40px;flex-direction:column;gap:10px;color:var(--muted);font-size:13px}
+.down .eye{width:7px;height:7px;animation:tjNudge 1.8s ease-in-out infinite}
+
+#work{padding-bottom:64px;scroll-margin-top:72px}
+.work-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:28px}
+h2{margin:0;font:600 40px/1.1 var(--display);letter-spacing:-0.035em}
+.mode{margin:0;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.mode .sw{font-size:26px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{display:block;text-decoration:none;color:var(--ink)}
+.card:hover{color:var(--ink)}
+.card:focus-visible{outline-offset:6px;border-radius:24px}
+.media{position:relative;display:block;aspect-ratio:16/9;border-radius:24px;overflow:hidden}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:var(--pos,50% 50%);transition:transform .8s var(--ease)}
+.media img.phone{inset:auto;left:50%;top:8%;height:84%;width:auto;transform:translateX(-50%);object-fit:contain;filter:drop-shadow(0 22px 22px rgba(62,82,8,.2))}
+.card:hover .media img,.card:focus-visible .media img{transform:scale(1.04)}
+.card:hover .media img.phone,.card:focus-visible .media img.phone{transform:translateX(-50%) scale(1.04)}
+.kind{display:flex;align-items:baseline;gap:10px;margin-top:20px;font-size:13px;color:var(--muted)}
+.kind [lang=hi]{font-family:var(--hindi);font-size:15px;color:var(--wine)}
+.title{display:block;margin-top:4px;font:600 26px/1.15 var(--display);letter-spacing:-0.025em}
+.flip{position:relative;display:block;min-height:78px;margin-top:8px;line-height:1.45}
+.flip span{position:absolute;left:0;top:0;right:0}
+.flip .say{color:var(--muted)}
+.flip .meant{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.3;color:var(--ink)}
+.cue{margin:56px 0 0;text-align:center;font-size:15px;color:var(--muted)}
+.cue .eye{width:6px;height:6px;margin:0 6px 1px}
+.cue a{color:var(--wine);text-decoration:none;font-weight:500}
+
+.words{background:var(--band);padding:96px 0 72px}
+.words .in{max-width:860px;text-align:center}
+.label{margin:0 0 28px;font-size:13px;font-weight:600;letter-spacing:.1em;color:var(--wine)}
+blockquote{margin:0;min-height:210px}
+blockquote.swap{animation:tjFade .6s ease both}
+.quote{margin:0;font:500 32px/1.3 var(--display);letter-spacing:-0.025em}
+blockquote footer{margin-top:24px;font-size:15px}
+blockquote footer b{font-weight:600}
+blockquote footer span{color:var(--muted)}
+.dots{display:flex;justify-content:center;margin-top:20px}
+.dots span{display:block;width:8px;height:8px;border-radius:50%;background:#C7C7CC;transition:background .3s ease}
+.dots [aria-pressed=true] span{background:var(--wine)}
+
+@media (max-width:900px){
+  .hero{min-height:calc(100svh - 57px)}
+  .grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .media img.phone{top:8%;height:84%;width:auto}
+  .quote{font-size:24px}
+  .words{padding:72px 0 56px}
+}
+</style>
+</head>
+<body data-nudge>
+<a class="skip" href="#work">Skip to work</a>
+
+<header class="nav">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="./"><img src="assets/img/tj-logo.png" alt="">Tanvi Joshi</a>
+      <div class="links">
+        <a href="#work" aria-current="page">Work</a>
+        <a href="about/">About</a>
+        <a href="https://drive.google.com/file/d/11XNG0nGZ9f-9pLMSup1CHcdIypfCL9jw/view?usp=sharing" target="_blank" rel="noopener">Résumé</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO: one sentence, one switch -->
+<section class="wrap hero">
+  <p class="greet" aria-live="polite"><span class="word" lang="hi">नमस्ते</span><span>, I’m Tanvi.</span></p>
+  <h1>I design for what<br>people
+    <button type="button" class="sw" role="switch" aria-checked="false" aria-label="Say or mean"><span class="knob"><i></i></span></button>
+    <span class="word-pair"><span class="say">say.</span><span class="meant">mean.</span></span>
+  </h1>
+  <p class="sub"><span>Product &amp; Experience Designer</span> · <span>MFA UX Design, SCAD</span> · <span>Graduating March&nbsp;2027</span></p>
+  <a href="#work" class="link down">Three projects below<span aria-hidden="true" class="eye"></span></a>
+</section>
+
+<!-- WORK -->
+<section id="work" class="wrap">
+  <div class="in">
+    <div class="work-head">
+      <h2>Selected work</h2>
+      <p class="mode">
+        <button type="button" class="sw" role="switch" aria-checked="false" aria-label="Show what people meant"><span class="knob"><i></i></span></button>
+        <span class="mode-label">Showing what they said</span>
+      </p>
+    </div>
+
+    <div class="grid">
+      <a class="card" href="work/hhs-kentucky-lobby/" aria-label="HHS Kentucky Lobby: The wait wasn’t the worst part. Not knowing was.">
+        <span class="media" style="background:#E3E0E0"><img src="assets/img/hhs-lobby-169.jpg" alt=""></span>
+        <span class="kind"><span lang="hi">०१</span><span>Service design · SCADpro × Deloitte</span></span>
+        <span class="title">HHS Kentucky Lobby</span>
+        <span class="flip"><span class="say">“The lobby doesn’t say how long I’ll wait.”</span><span class="meant">The wait wasn’t the worst part. Not knowing was.</span></span>
+      </a>
+      <a class="card" href="work/do-nthg/" aria-label="Do Nthg.: Students need rest but feel guilty taking it.">
+        <span class="media" style="background:#F4F4F2"><img src="assets/img/donthg-hero.jpg" alt=""></span>
+        <span class="kind"><span lang="hi">०२</span><span>Product design · Indigo Gold</span></span>
+        <span class="title">Do Nthg.</span>
+        <span class="flip"><span class="say">“When I have free time, I’m not sure I know how to use it.”</span><span class="meant">Students need rest but feel guilty taking it.</span></span>
+      </a>
+      <a class="card" href="work/google-nest/" aria-label="Google Nest: People don’t need more energy data. They need to know what to change.">
+        <span class="media" style="background:#E0F5E1"><img src="assets/img/google-nest.jpg" alt="" loading="lazy"></span>
+        <span class="kind"><span lang="hi">०३</span><span>Product and systems design</span></span>
+        <span class="title">Google Nest</span>
+        <span class="flip"><span class="say">“Nest already had the energy data.”</span><span class="meant">People don’t need more energy data. They need to know what to change.</span></span>
+      </a>
+    </div>
+
+    <p class="cue">The person behind the eye <span aria-hidden="true" class="eye"></span> <a href="about/">More about me ›</a></p>
+  </div>
+</section>
+
+<!-- KIND WORDS (light band, never dark) -->
+<section class="words" aria-label="Kind words">
+  <div class="wrap">
+    <div class="in">
+      <p class="label">KIND WORDS</p>
+      <blockquote aria-live="polite">
+        <p class="quote">“You have proven yourself to me… I want to help you succeed in any way I can.”</p>
+        <footer><b>Prof. Nick Dine</b><span> · SCADpro, project lead faculty</span></footer>
+      </blockquote>
+      <div class="dots" role="group" aria-label="Choose a testimonial"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer: an invitation, then a goodbye in three languages. Same on every page. -->
+<footer class="foot">
+  <div class="top">
+    <div class="pitch">
+      <p class="cta">There’s an elephant in your product. <em>I&nbsp;can&nbsp;help.</em></p>
+      <p class="open">Open to full-time product roles from March&nbsp;2027.</p>
+    </div>
+    <div class="contact">
+      <a class="talk" href="mailto:joshitan27@gmail.com">Let’s talk<span aria-hidden="true">›</span></a>
+      <div class="more">
+        <a href="mailto:joshitan27@gmail.com">joshitan27@gmail.com</a>
+        <a href="https://www.linkedin.com/in/tanvi-joshi-" target="_blank" rel="noopener">LinkedIn ›</a>
+        <a href="https://drive.google.com/file/d/11XNG0nGZ9f-9pLMSup1CHcdIypfCL9jw/view?usp=sharing" target="_blank" rel="noopener">Résumé ›</a>
+      </div>
+    </div>
+  </div>
+  <div class="base">
+    <img src="assets/img/tj-logo.png" alt="TJ">
+    <p class="thanks"><span lang="hi">धन्यवाद</span> <span class="sep">·</span> <span lang="ar" dir="rtl">شكراً</span> <span class="sep">·</span> Thank you<span class="dot">.</span></p>
+    <span class="copy">MFA UX Design, SCAD · © Tanvi Joshi</span>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+<script>
+{
+  /* ---- The say / mean switch: flips by itself once, then it's the visitor's ---- */
+  const body = document.body;
+  const switches = document.querySelectorAll('.sw');
+  const modeLabel = document.querySelector('.mode-label');
+  function setMean(on) {
+    body.classList.toggle('mean', on);
+    switches.forEach(s => s.setAttribute('aria-checked', on ? 'true' : 'false'));
+    modeLabel.textContent = on ? 'Showing what they meant' : 'Showing what they said';
+  }
+  const auto = setTimeout(() => setMean(true), 1400);
+  switches.forEach(s => s.addEventListener('click', () => { clearTimeout(auto); setMean(!body.classList.contains('mean')); }));
+
+  /* ---- Greeting cycles: Hindi, Arabic, English ---- */
+  const G = [
+    { word: 'नमस्ते', lang: 'hi', dir: 'ltr' },
+    { word: 'مرحبا', lang: 'ar', dir: 'rtl' },
+    { word: 'Hi', lang: 'en', dir: 'ltr' }
+  ];
+  let greetWord = document.querySelector('.greet .word');
+  let g = 0;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => {
+      g = (g + 1) % G.length;
+      const n = greetWord.cloneNode(false); /* a fresh node replays the fade-in */
+      n.textContent = G[g].word; n.lang = G[g].lang; n.dir = G[g].dir;
+      greetWord.replaceWith(n);
+      greetWord = n;
+    }, 2600);
+  }
+
+  /* ---- Kind words ---- */
+  const T = [
+    { name: 'Prof. Nick Dine', role: 'SCADpro, project lead faculty', quote: 'You have proven yourself to me… I want to help you succeed in any way I can.' },
+    { name: 'Prof. Byeong Cheol “BC” Hwang', role: 'Ex-Senior Director, Mobile UX Innovation Lab, Samsung Electronics', quote: 'Apart from intellectual abilities, her collaborative spirit, combined with her positive energy and approachable demeanor…' },
+    { name: 'Jenny Mischel, PhD', role: 'Educational Psychology', quote: 'Tanvi consistently demonstrates strength in research skills, explicit user flows, interaction design…' }
+  ];
+  const bq = document.querySelector('.words blockquote');
+  const dots = document.querySelector('.dots');
+  function showQuote(i) {
+    bq.querySelector('.quote').textContent = '“' + T[i].quote + '”';
+    bq.querySelector('b').textContent = T[i].name;
+    bq.querySelector('footer span').textContent = ' · ' + T[i].role;
+    bq.classList.remove('swap'); void bq.offsetWidth; bq.classList.add('swap');
+    dots.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', j === i ? 'true' : 'false'));
+  }
+  T.forEach((t, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'dotbtn';
+    b.setAttribute('aria-label', 'Testimonial from ' + t.name);
+    b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    b.innerHTML = '<span></span>';
+    b.addEventListener('click', () => showQuote(i));
+    dots.appendChild(b);
+  });
+}
+</script>
+</body>
+</html>
